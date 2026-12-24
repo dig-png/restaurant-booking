@@ -16,6 +16,7 @@ import {
   formatDuration,
   getDefaultBookingSlot,
   guestsLabel,
+  MAX_GUESTS,
   minutesToTime,
   startTimeOptionsForDuration,
   tablesLabel,
@@ -29,7 +30,7 @@ interface SearchResults {
 }
 
 const initialSlot = getDefaultBookingSlot();
-const GUEST_OPTIONS = Array.from({ length: 12 }, (_, index) => index + 1);
+const GUEST_OPTIONS = Array.from({ length: MAX_GUESTS }, (_, index) => index + 1);
 
 export function HomePage() {
   const [zones, setZones] = useState<Zone[]>([]);

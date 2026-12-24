@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../api/client';
 import type { Booking, BookingCriteria, CreateBookingPayload, RestaurantTable } from '../api/types';
@@ -16,6 +16,8 @@ import {
   formatDateLong,
   formatDuration,
   guestsLabel,
+  guestsLimitLabel,
+  MAX_GUESTS,
   minutesToTime,
   toMinutes,
 } from '../utils/format';
@@ -32,12 +34,20 @@ export function BookingModal({ table, criteria, onClose }: BookingModalProps) {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [comment, setComment] = useState('');
+  // Гостей можно менять прямо в брони: стартуем со значения из поиска,
+  // но не больше вместимости выбранного столика.
+  const [guests, setGuests] = useState(() =>
+    Math.min(Math.max(1, criteria.guests), table.capacity, MAX_GUESTS),
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [booking, setBooking] = useState<Booking | null>(null);
   const [copied, setCopied] = useState(false);
 
   const endTime = minutesToTime(toMinutes(criteria.startTime) + criteria.durationMinutes);
+  const overCapacity = guests > table.capacity;
+  const rangeProgress = ((guests - 1) / (MAX_GUESTS - 1)) * 100;
+  const capacityError = `Столик №${table.number} вмещает не более ${guestsLimitLabel(table.capacity)}. Уменьшите количество гостей или выберите другой столик.`;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,13 +63,17 @@ export function BookingModal({ table, criteria, onClose }: BookingModalProps) {
       setError('Укажите телефон — не менее 10 цифр.');
       return;
     }
+    if (overCapacity) {
+      setError(capacityError);
+      return;
+    }
 
     const payload: CreateBookingPayload = {
       tableId: table.id,
       date: criteria.date,
       startTime: criteria.startTime,
       durationMinutes: criteria.durationMinutes,
-      guestsCount: criteria.guests,
+      guestsCount: guests,
       guestName: trimmedName,
       phone: trimmedPhone,
       email: email.trim() || undefined,
@@ -180,7 +194,7 @@ export function BookingModal({ table, criteria, onClose }: BookingModalProps) {
             </div>
             <div className="summary-row">
               <UsersIcon width={18} height={18} />
-              <span>{guestsLabel(criteria.guests)}</span>
+              <span>{guestsLabel(guests)}</span>
             </div>
             <div className="summary-row">
               <MapPinIcon width={18} height={18} />
@@ -188,6 +202,47 @@ export function BookingModal({ table, criteria, onClose }: BookingModalProps) {
                 Столик №{table.number} · {table.zoneName}
               </span>
             </div>
+          </div>
+
+          <div className="field guests-field">
+            <div className="guests-head">
+              <label htmlFor="booking-guests">
+                Количество гостей <span className="required">*</span>
+              </label>
+              <output
+                htmlFor="booking-guests"
+                className={`guests-value${overCapacity ? ' is-invalid' : ''}`}
+              >
+                {guestsLabel(guests)}
+              </output>
+            </div>
+            <input
+              id="booking-guests"
+              type="range"
+              className={`range-input${overCapacity ? ' is-invalid' : ''}`}
+              min={1}
+              max={MAX_GUESTS}
+              step={1}
+              value={guests}
+              style={{ '--range-progress': `${rangeProgress}%` } as CSSProperties}
+              onChange={(event) => setGuests(Number(event.target.value))}
+              aria-invalid={overCapacity}
+              aria-valuetext={guestsLabel(guests)}
+              aria-describedby="booking-guests-hint"
+            />
+            <div className="range-scale" aria-hidden="true">
+              <span>1</span>
+              <span>{MAX_GUESTS}</span>
+            </div>
+            <p
+              id="booking-guests-hint"
+              className={`guests-hint${overCapacity ? ' is-invalid' : ''}`}
+              role={overCapacity ? 'alert' : undefined}
+            >
+              {overCapacity
+                ? capacityError
+                : `Столик №${table.number} вмещает до ${guestsLimitLabel(table.capacity)}.`}
+            </p>
           </div>
 
           {error && (
@@ -261,7 +316,11 @@ export function BookingModal({ table, criteria, onClose }: BookingModalProps) {
             <button type="button" className="btn btn-ghost" onClick={onClose} disabled={submitting}>
               Отмена
             </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={submitting || overCapacity}
+            >
               {submitting ? 'Бронируем…' : 'Подтвердить бронь'}
             </button>
           </div>

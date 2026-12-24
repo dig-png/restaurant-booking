@@ -331,6 +331,124 @@ svg {
   gap: 12px;
 }
 
+/* ---------- Ползунок количества гостей ---------- */
+
+.guests-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guests-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.guests-value.is-invalid {
+  color: var(--red);
+}
+
+.field .range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--yellow) 0,
+    var(--yellow) var(--range-progress, 0%),
+    var(--line) var(--range-progress, 0%),
+    var(--line) 100%
+  );
+  cursor: pointer;
+}
+
+.field .range-input:focus,
+.field .range-input:focus-visible {
+  outline: none;
+  border-color: transparent;
+}
+
+.field .range-input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.field .range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  background: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+.field .range-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.field .range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  background: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+.field .range-input::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.field .range-input.is-invalid {
+  background: linear-gradient(
+    to right,
+    var(--red) 0,
+    var(--red) var(--range-progress, 0%),
+    var(--red-soft) var(--range-progress, 0%),
+    var(--red-soft) 100%
+  );
+}
+
+.field .range-input.is-invalid::-webkit-slider-thumb {
+  border-color: var(--red);
+}
+
+.field .range-input.is-invalid::-moz-range-thumb {
+  border-color: var(--red);
+}
+
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.guests-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.guests-hint.is-invalid {
+  color: var(--red);
+  font-weight: 500;
+}
+
 /* ---------- Карточки и сообщения ---------- */
 
 .card {

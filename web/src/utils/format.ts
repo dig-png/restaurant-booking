@@ -103,6 +103,14 @@ export function guestsLabel(count: number): string {
   return `${count} ${pluralize(count, 'гость', 'гостя', 'гостей')}`;
 }
 
+// Максимум гостей — совпадает с BookingRules.MaxGuests на бэкенде.
+export const MAX_GUESTS = 20;
+
+// Родительный падеж: «до 2 гостей», «не более 1 гостя».
+export function guestsLimitLabel(count: number): string {
+  return `${count} ${pluralize(count, 'гостя', 'гостей', 'гостей')}`;
+}
+
 export function tablesLabel(count: number): string {
   return `${count} ${pluralize(count, 'столик', 'столика', 'столиков')}`;
 }
