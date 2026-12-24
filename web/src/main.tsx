@@ -22,7 +22,8 @@ if (window.location.search.startsWith('?/')) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    {/* basename: BASE_URL = '/' в dev, '/restaurant-booking/' в сборке для GitHub Pages */}
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,
