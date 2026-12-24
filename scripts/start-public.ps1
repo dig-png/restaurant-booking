@@ -106,8 +106,10 @@ if ($old) {
 
 # ── 3. Туннель и его адрес ─────────────────────────────────────────────────
 Remove-Item $tunnelLog, $tunnelErr -Force -ErrorAction SilentlyContinue
+# --protocol http2: QUIC (UDP) часто режется провайдерами — HTTP/2 по TCP
+# работает стабильнее.
 $tunnel = Start-Process -FilePath $cloudflaredExe `
-    -ArgumentList 'tunnel', '--url', $apiUrl `
+    -ArgumentList 'tunnel', '--url', $apiUrl, '--protocol', 'http2' `
     -RedirectStandardOutput $tunnelLog -RedirectStandardError $tunnelErr `
     -WindowStyle Hidden -PassThru
 
