@@ -14,6 +14,11 @@ import type {
 const TOKEN_KEY = 'uyutny-dvor-admin-token';
 const USERNAME_KEY = 'uyutny-dvor-admin-username';
 
+// Базовый URL API: в production-сборке для GitHub Pages передаётся
+// VITE_API_URL (адрес туннеля Cloudflare). Локально пустая строка —
+// запросы идут на /api и проксируются Vite на localhost:5080.
+const API_BASE = import.meta.env.VITE_API_URL ?? '';
+
 export class ApiError extends Error {
   status: number;
 
@@ -90,7 +95,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE}/api${path}`, {
       method: options.method ?? 'GET',
       headers,
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,

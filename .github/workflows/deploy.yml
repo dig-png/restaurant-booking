@@ -31,6 +31,11 @@ jobs:
 
       - name: Install and build
         working-directory: web
+        env:
+          # Адрес backend (туннель Cloudflare) из переменной репозитория
+          # PUBLIC_API_URL — её обновляет scripts/start-public.ps1.
+          # Если переменная не задана, фронт работает с относительным /api.
+          VITE_API_URL: ${{ vars.PUBLIC_API_URL }}
         run: |
           npm ci
           npm run build
