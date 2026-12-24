@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:5080
+
+### Проверка API
+GET {{baseUrl}}/api/health
+
+### Список зон
+GET {{baseUrl}}/api/zones
+
+### Список активных столиков
+GET {{baseUrl}}/api/tables
+
+### Свободные столики на завтра в 19:00 для 4 гостей
+GET {{baseUrl}}/api/tables/available?date={{$datetime 'yyyy-MM-dd' 1 d}}&startTime=19:00&durationMinutes=120&guests=4
+
+### Вход администратора
+# @name login
+POST {{baseUrl}}/api/admin/login
+Content-Type: application/json
+
+{
+  "username": "<логин администратора>",
+  "password": "<пароль администратора>"
+}
+
+### Список всех броней (администратор)
+@token = {{login.response.body.$.token}}
+GET {{baseUrl}}/api/admin/bookings
+Authorization: Bearer {{token}}
+
+### Статистика за последние 30 дней (администратор)
+GET {{baseUrl}}/api/admin/stats
+Authorization: Bearer {{token}}

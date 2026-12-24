@@ -1,0 +1,535 @@
+/* Админ-панель — тот же плоский стиль, что и на витрине. */
+
+.admin-page {
+  padding-top: 8px;
+}
+
+.admin-hero {
+  margin-bottom: 4px;
+}
+
+.admin-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-hero h1 {
+  font-size: 24px;
+}
+
+.admin-user {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- Вкладки ---------- */
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-tab {
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background-color 0.15s ease;
+}
+
+.admin-tab:hover {
+  background: var(--bg);
+}
+
+.admin-tab.active {
+  background: var(--yellow-soft);
+  color: var(--ink);
+}
+
+.admin-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* ---------- Панели ---------- */
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel-head h2 {
+  font-size: 17px;
+}
+
+.panel-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Таблицы ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-loading {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg);
+}
+
+.data-table .align-right {
+  text-align: right;
+}
+
+.cell-strong {
+  font-weight: 500;
+}
+
+.cell-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cell-comment {
+  max-width: 220px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- Статистика ---------- */
+
+.stats-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.stat-card span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-card strong {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.stat-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-card.accent-gold {
+  background: var(--yellow-soft);
+  border-color: var(--yellow);
+}
+
+.stat-card.accent-green {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.stat-card.accent-red {
+  background: var(--red-soft);
+  border-color: var(--red);
+}
+
+/* ---------- Карточки со статистикой ---------- */
+
+.stats-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.stats-card h3 {
+  font-size: 15px;
+}
+
+.stats-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.legend-dot.confirmed {
+  background: var(--yellow);
+}
+
+.legend-dot.cancelled {
+  background: var(--red);
+}
+
+.stats-empty {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- Столбчатый график по дням ---------- */
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.chart {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 100%;
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 32px;
+}
+
+.chart-bar-area {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 140px;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.seg {
+  flex-shrink: 0;
+}
+
+.seg-completed {
+  background: var(--green);
+}
+
+.seg-confirmed {
+  background: var(--yellow);
+}
+
+.seg-cancelled {
+  background: var(--red);
+}
+
+.chart-total {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chart-label {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Рейтинги: столики и зоны ---------- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rank-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rank-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.rank-name {
+  font-weight: 500;
+}
+
+.rank-name small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.rank-value {
+  color: var(--ink-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.rank-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.rank-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--yellow);
+}
+
+/* ---------- Карточки столиков ---------- */
+
+.admin-tables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.admin-table-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.admin-table-card.is-archived {
+  opacity: 0.65;
+}
+
+.admin-table-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-table-top h3 {
+  font-size: 15px;
+}
+
+.chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip-green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.chip-gray {
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.admin-table-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.admin-table-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-table-meta svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.admin-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.data-table-compact th,
+.data-table-compact td {
+  padding: 8px 10px;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+  .admin-tables-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-hero h1 {
+    font-size: 22px;
+  }
+
+  .admin-tables-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+  }
+}
